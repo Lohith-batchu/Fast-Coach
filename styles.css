@@ -1,0 +1,1334 @@
+/* FAST Coach stylesheet
+   Find a numbered section to edit one part of the interface.
+   1 Colors/base · 2 Navigation · 3 Headings · 4 Settings · 5 Typing
+   6 Results · 7 History · 8 Analytics · 9 Responsive/accessibility */
+
+/* 1. COLORS AND BASE — change these variables to restyle every page. */
+:root {
+  color-scheme: dark;
+  --page: #0e151e;
+  --card: #151f2b;
+  --card-soft: #111a24;
+  --border: #2a3643;
+  --text: #edf2f7;
+  --muted: #a4afbe;
+  --untyped: #8b99ac;
+  --accent: #a6e3bc;
+  --accent-soft: #203b31;
+  --green: #8ee0b0;
+  --red: #ff9097;
+  --radius: 14px;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  background: var(--page);
+  color: var(--text);
+}
+
+button, select, input, textarea {
+  font: inherit;
+}
+
+button, select, summary {
+  cursor: pointer;
+}
+
+button {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: background-color 160ms, border-color 160ms, color 160ms;
+}
+
+button:hover:not(:disabled) {
+  background: var(--border);
+  color: var(--text);
+}
+
+button:disabled, select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(button, select, input, a, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h2, h3 {
+  margin-bottom: 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.coach {
+  width: min(1100px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.help, .page-description {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.help {
+  line-height: 1.7;
+}
+
+/* 2. HEADER AND NAVIGATION — shared markup in the three HTML pages. */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 96px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--page);
+  font-family: var(--mono);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brand-name {
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+.brand-name > span {
+  margin-left: 5px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  transition: color 160ms, background-color 160ms;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background: var(--card);
+}
+
+.nav-link.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: #355243;
+}
+
+.nav-link svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 44px;
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.73rem;
+}
+
+/* 3. PAGE HEADINGS — the same spacing and type on every page. */
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin: 36px 0 28px;
+}
+
+.section-kicker, .chart-kicker {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.page-description {
+  margin: 0 0 3px;
+  line-height: 1.8;
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* 4. SETTINGS — native buttons, checkboxes, and select keep keyboard support. */
+.settings-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.settings-row {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  padding: 18px 22px;
+}
+
+.setting-block {
+  min-width: 0;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.label-detail {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.control-group {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card-soft);
+}
+
+.control-group button {
+  min-height: 35px;
+  padding: 5px 12px;
+  font-size: 0.79rem;
+}
+
+.control-group button span {
+  margin-right: 5px;
+  font-family: var(--mono);
+}
+
+.control-group button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.difficulty-field {
+  margin-left: auto;
+  min-width: 130px;
+}
+
+.control-field {
+  position: relative;
+}
+
+.control-field::after {
+  content: "⌄";
+  position: absolute;
+  right: 14px;
+  top: 7px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+select {
+  appearance: none;
+  width: 100%;
+  min-height: 43px;
+  padding: 8px 34px 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card-soft);
+  color: var(--text);
+  font-size: 0.82rem;
+  transition: border-color 160ms;
+}
+
+select:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+option {
+  background: var(--card);
+  color: var(--text);
+}
+
+.settings-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 22px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.passage-options {
+  display: flex;
+  gap: 24px;
+}
+
+.toggle-option {
+  position: relative;
+  cursor: pointer;
+}
+
+/* The input remains focusable; its visible label supplies the switch design. */
+.toggle-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 28px;
+}
+
+.switch {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border: 1px solid #536172;
+  border-radius: 12px;
+  background: var(--card-soft);
+  transition: background-color 160ms;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 160ms;
+}
+
+.toggle-option input:checked + .toggle-label {
+  color: var(--text);
+}
+
+.toggle-option input:checked + .toggle-label .switch {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.toggle-option input:checked + .toggle-label .switch::after {
+  transform: translateX(12px);
+  background: var(--page);
+}
+
+.toggle-option input:focus-visible + .toggle-label {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.toggle-option input:disabled + .toggle-label {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.language-label {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+}
+
+#custom-duration-input {
+  width: 68px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--card-soft);
+  color: var(--text);
+}
+
+.mode-description {
+  margin: 12px 0 22px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* 5. TYPING — character classes are set by updateDisplay() in script.js. */
+.typing-workspace {
+  padding: 22px 28px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.workspace-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.workspace-heading .field-label {
+  margin: 0;
+}
+
+.attempt-state {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+}
+
+.session-status {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 112px;
+  padding-right: 24px;
+  border-right: 1px solid var(--border);
+}
+
+.timer strong {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 1.85rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.timer span, .stat-card span {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.timer .warning {
+  color: var(--red);
+}
+
+.live-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat-card strong {
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.typing-surface {
+  position: relative;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--page);
+}
+
+.typing-surface:focus-within {
+  border-color: #739783;
+}
+
+.passage {
+  min-height: 132px;
+  max-height: 196px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  margin: 0;
+  padding: 4px 2px 10px;
+  font-family: var(--mono);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.character {
+  color: var(--untyped);
+}
+
+.character.correct {
+  color: var(--green);
+}
+
+.character.incorrect {
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.character.current {
+  position: relative;
+}
+
+.character.current::before {
+  content: "";
+  position: absolute;
+  top: -0.03em;
+  left: -2px;
+  width: 2px;
+  height: 1.15em;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+/* Invisible, not removed: the native textarea supports keyboards and phones. */
+#typing-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  resize: none;
+  opacity: 0;
+  font-size: 16px;
+  cursor: text;
+}
+
+#typing-input:disabled {
+  pointer-events: none;
+}
+
+.notice {
+  margin: 12px 0 0;
+  color: var(--red);
+  font-size: 0.77rem;
+}
+
+.notice:empty {
+  display: none;
+}
+
+.workspace-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.typing-help {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.9;
+}
+
+kbd {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--text);
+}
+
+.help-divider {
+  margin: 0 6px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button-secondary {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.button-primary {
+  background: var(--accent);
+  color: var(--page);
+  font-weight: 600;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #c3f1d2;
+  color: var(--page);
+}
+
+.button-quiet {
+  font-size: 0.75rem;
+}
+
+/* 6. RESULTS — numbers come from calculateResults(), never from CSS. */
+.results {
+  margin-top: 36px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.result-stats > div {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.result-stats dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.result-stats dd {
+  margin: 10px 0 0;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: clamp(1.25rem, 2.7vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.result-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.result-card > .help {
+  margin: 8px 0 0;
+}
+
+.result-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+  font-size: 0.78rem;
+}
+
+.result-meta > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.result-meta dt {
+  color: var(--muted);
+}
+
+.result-meta dd {
+  margin: 4px 0 0;
+  font-family: var(--mono);
+}
+
+.accuracy-meter {
+  margin: 20px 0;
+}
+
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.meter-label strong {
+  color: var(--text);
+  font-family: var(--mono);
+  font-weight: 400;
+}
+
+.meter-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--border);
+}
+
+.meter-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+}
+
+.wpm-chart {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  min-height: 200px;
+  margin-top: 24px;
+  padding: 16px 4px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wpm-bar-wrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 7px;
+  min-width: 30px;
+  height: 175px;
+}
+
+.wpm-value, .wpm-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+
+.wpm-label {
+  color: var(--muted);
+}
+
+.wpm-bar {
+  width: min(36px, 75%);
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: #536d64;
+}
+
+.wpm-bar.latest {
+  background: var(--accent);
+}
+
+.error-summary {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.score-explanation {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.score-explanation .help {
+  max-width: 75ch;
+  margin: 12px 0 0;
+}
+
+/* 7. HISTORY — progress.js builds one semantic card for each saved attempt. */
+.progress-page {
+  min-height: 65vh;
+}
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.list-toolbar h2 {
+  font-size: 1.05rem;
+}
+
+.button-danger {
+  color: var(--red);
+  border-color: var(--border);
+}
+
+.empty-state {
+  padding: 40px 24px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--card-soft);
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+#history-message {
+  margin: 24px 0;
+}
+
+.attempt-history {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attempt {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(280px, 1.25fr);
+  gap: 16px 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.attempt-date {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.attempt-mode {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.73rem;
+}
+
+.attempt-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.attempt-stats dt {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.attempt-stats dd {
+  margin: 3px 0 0;
+  font-family: var(--mono);
+  font-size: 1.2rem;
+}
+
+.attempt-stats > div:first-child dd {
+  color: var(--accent);
+}
+
+.attempt-errors {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* 8. ANALYTICS — bar sizes are set from real saved scores in progress.js. */
+.analytics-caption {
+  margin-bottom: 24px;
+}
+
+.analytics-caption .help {
+  margin: 4px 0;
+  font-size: 0.76rem;
+}
+
+#analytics-summary {
+  color: var(--text);
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.analytics-card {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.chart-kicker {
+  color: var(--muted);
+  font-size: 0.63rem;
+}
+
+.analytics-card h2 {
+  font-size: 1.15rem;
+}
+
+.analytics-card > .help {
+  margin: 8px 0 22px;
+  font-size: 0.76rem;
+}
+
+.trend-chart {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px 2px 10px;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.trend-column {
+  flex: 1;
+  min-width: 54px;
+  text-align: center;
+}
+
+.trend-value, .trend-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-label {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.trend-bar-space {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  height: 150px;
+  margin-top: 12px;
+  background: repeating-linear-gradient(to top, transparent 0 49px, var(--border) 49px 50px);
+}
+
+.trend-bar {
+  width: min(28px, 70%);
+  border-radius: 4px 4px 0 0;
+  background: #536d64;
+}
+
+.trend-bar.latest {
+  background: var(--accent);
+}
+
+.trend-column:last-child .trend-value, .trend-column:last-child .trend-label {
+  color: var(--accent);
+}
+
+.character-chart {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.character-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 35px;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.character-row > span:last-child {
+  text-align: right;
+}
+
+.character-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--border);
+}
+
+.character-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--red);
+}
+
+.chart-data {
+  margin: 24px 0;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.chart-data summary {
+  font-size: 0.85rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+caption {
+  margin-bottom: 12px;
+  color: var(--muted);
+  text-align: left;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.progress-page > .text-link {
+  margin-top: 20px;
+}
+
+/* 9. SMALL SCREENS AND REDUCED MOTION — these rules override only layout. */
+@media (max-width: 900px) {
+  .coach {
+    width: calc(100% - 40px);
+  }
+
+  .settings-row {
+    gap: 16px;
+  }
+
+  .difficulty-field {
+    min-width: 110px;
+  }
+
+  .control-group button {
+    padding-inline: 9px;
+  }
+
+  .page-description {
+    max-width: 30ch;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    min-height: 80px;
+  }
+
+  .nav-link {
+    padding: 8px 10px;
+  }
+
+  .nav-link svg {
+    display: none;
+  }
+
+  .page-heading {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .page-description {
+    max-width: none;
+    margin-top: 14px;
+  }
+
+  .page-description br {
+    display: none;
+  }
+
+  .difficulty-field {
+    margin-left: 0;
+    flex: 1;
+  }
+
+  .session-status {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .live-stats {
+    gap: 12px;
+  }
+
+  .timer {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: start;
+    gap: 8px;
+    border-right: 0;
+  }
+
+  .stat-card strong {
+    font-size: 1.15rem;
+  }
+
+  .typing-workspace {
+    padding: 20px;
+  }
+
+  .workspace-footer {
+    flex-direction: column-reverse;
+    align-items: start;
+  }
+
+  .result-grid, .analytics-grid, .attempt {
+    grid-template-columns: 1fr;
+  }
+
+  .result-stats {
+    gap: 10px;
+  }
+
+  .result-stats > div {
+    padding: 16px 12px;
+  }
+
+  .result-stats dt {
+    font-size: 0.7rem;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .analytics-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .coach {
+    width: calc(100% - 28px);
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 0 16px;
+  }
+
+  .topbar nav {
+    width: 100%;
+  }
+
+  .nav-link {
+    flex: 1;
+  }
+
+  .nav-link svg {
+    display: block;
+    width: 16px;
+  }
+
+  .settings-row, .settings-bottom {
+    padding: 16px;
+  }
+
+  .control-group button {
+    padding-inline: 8px;
+  }
+
+  .language-label {
+    display: none;
+  }
+
+  .passage-options {
+    gap: 18px;
+  }
+
+  .typing-workspace {
+    padding: 18px 14px;
+  }
+
+  .live-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+  }
+
+  .typing-surface {
+    padding: 12px;
+  }
+
+  .passage {
+    min-height: 155px;
+    max-height: 195px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .actions button {
+    padding-inline: 12px;
+  }
+
+  .result-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .result-stats > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .result-stats dd {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .footer-note {
+    font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 360px) {
+  /* Keep the three navigation labels on one row at the narrowest widths. */
+  .nav-link svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice · FAST Coach</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23a6e3bc'/%3E%3Cpath d='M13 29V11h16v4H18v4h9v4h-9v6z' fill='%230e151e'/%3E%3C/svg%3E">
+  <!-- Shared storage helpers load before the script for this page. -->
+  <script src="shared.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="coach">
+    <!-- Navigation: these are normal links, so every page works without a router. -->
+    <header class="topbar">
+      <a class="brand" href="index.html" target="_self" aria-label="FAST Coach home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">FAST<span>Coach</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" aria-current="page" href="index.html" target="_self" aria-label="Typing dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9h.01M12 9h.01M17 9h.01M7 12h.01M12 12h.01M17 12h.01M8 15h8"/></svg>
+          <span>Practice</span>
+        </a>
+        <a class="nav-link" href="analytics.html" target="_self" aria-label="Analytics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15v-4M13 15V7M18 15v-7"/></svg>
+          <span>Analytics</span>
+        </a>
+        <a class="nav-link" href="history.html" target="_self" aria-label="Attempt history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>
+          <span>History</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 1. Page introduction. The timer still starts on the first typed character. -->
+      <section id="practice" class="practice" aria-labelledby="practice-heading">
+        <div class="page-heading">
+          <div>
+            <p class="section-kicker">The practice room</p>
+            <h1 id="practice-heading">Find your <span>flow.</span></h1>
+          </div>
+          <p class="page-description">Small sessions. Steady progress.<br> Make every keystroke a little more confident.</p>
+        </div>
+
+        <!-- 2. Test settings. Keep these IDs: script.js uses them to read selections. -->
+        <div class="settings-panel">
+          <div class="settings-row">
+            <div class="setting-block">
+              <span class="field-label">Practice mode</span>
+              <div class="control-group" role="group" aria-label="Practice mode">
+                <button id="mode-time" type="button" aria-pressed="true"><span aria-hidden="true">◷</span> Time</button>
+                <button id="mode-words" type="button" aria-pressed="false"><span aria-hidden="true">Aa</span> Words</button>
+                <button id="mode-sentence" type="button" aria-pressed="false"><span aria-hidden="true">❝</span> Quotes</button>
+              </div>
+            </div>
+            <div id="duration-control" class="setting-block">
+              <span class="field-label">Duration <span class="label-detail">/ seconds</span></span>
+              <div class="control-group" role="group" aria-label="Time limit in seconds">
+                <button id="duration-15" type="button" aria-pressed="false" aria-label="15 seconds">15</button>
+                <button id="duration-30" type="button" aria-pressed="true" aria-label="30 seconds">30</button>
+                <button id="duration-60" type="button" aria-pressed="false" aria-label="60 seconds">60</button>
+                <button id="duration-120" type="button" aria-pressed="false" aria-label="120 seconds">120</button>
+                <button id="duration-custom" type="button" aria-pressed="false" aria-label="Custom time limit">Custom</button>
+              </div>
+            </div>
+            <div id="word-count-control" class="setting-block" hidden>
+              <span class="field-label">Passage length <span class="label-detail">/ words</span></span>
+              <div class="control-group" role="group" aria-label="Word count">
+                <button id="words-10" type="button" aria-pressed="false" aria-label="10 words">10</button>
+                <button id="words-25" type="button" aria-pressed="true" aria-label="25 words">25</button>
+                <button id="words-50" type="button" aria-pressed="false" aria-label="50 words">50</button>
+                <button id="words-100" type="button" aria-pressed="false" aria-label="100 words">100</button>
+              </div>
+            </div>
+            <div class="setting-block difficulty-field">
+              <label class="field-label" for="difficulty-select">Difficulty</label>
+              <div class="control-field">
+                <select id="difficulty-select">
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="settings-bottom">
+            <div class="passage-options" role="group" aria-label="Passage options">
+              <label class="toggle-option">
+                <input id="punctuation-toggle" type="checkbox">
+                <span class="toggle-label"><span class="switch" aria-hidden="true"></span>Punctuation</span>
+              </label>
+              <label class="toggle-option">
+                <input id="numbers-toggle" type="checkbox">
+                <span class="toggle-label"><span class="switch" aria-hidden="true"></span>Numbers</span>
+              </label>
+            </div>
+            <div id="custom-duration-control" hidden>
+              <label for="custom-duration-input">Time limit</label>
+              <input id="custom-duration-input" type="number" min="5" max="600" value="45" inputmode="numeric">
+              <span>seconds</span>
+            </div>
+            <span class="language-label">English</span>
+          </div>
+        </div>
+        <p id="mode-description" class="mode-description">Type until the clock runs out. Timing starts with your first character.</p>
+
+        <!-- 3. Typing workspace. A transparent native textarea captures keyboard input. -->
+        <div class="typing-workspace">
+          <div class="workspace-heading">
+            <span class="field-label">Your session</span>
+            <span id="attempt-state" class="attempt-state" role="status">ready</span>
+          </div>
+          <div class="session-status">
+            <div class="timer">
+              <strong id="elapsed-time">30 s</strong>
+              <span id="timer-label">remaining</span>
+            </div>
+            <div id="live-stats" class="live-stats" aria-label="Live typing statistics">
+              <div class="stat-card"><strong id="live-wpm">0.0</strong><span>WPM</span></div>
+              <div class="stat-card"><strong id="live-accuracy">100.0%</strong><span>Accuracy</span></div>
+              <div class="stat-card"><strong id="live-errors">0</strong><span>Errors</span></div>
+              <div class="stat-card"><strong id="live-streak">0</strong><span>Streak</span></div>
+            </div>
+          </div>
+          <div class="typing-surface">
+            <p id="passage" class="passage" aria-label="Practice passage"></p>
+            <textarea id="typing-input" aria-label="Type the displayed passage" aria-describedby="typing-help input-notice" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+          </div>
+          <p id="input-notice" class="notice" role="status"></p>
+          <div class="workspace-footer">
+            <p id="typing-help" class="typing-help">Click the passage to type.<br> <kbd>Backspace</kbd> correct <span class="help-divider">·</span> <kbd>Enter</kbd> finish</p>
+            <div class="actions">
+              <button id="reset-button" class="button-secondary" type="button" title="Retry the same passage"><span aria-hidden="true">↻</span> Reset</button>
+              <button id="next-button" class="button-primary" type="button" title="Generate a different passage">Next <span aria-hidden="true">→</span></button>
+              <button id="finish-button" class="button-quiet" type="button" disabled>Finish early</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Results. finishPractice() fills these values and reveals the panel once. -->
+      <section id="results-panel" class="results" aria-labelledby="results-heading" hidden>
+        <div id="results-details" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Session complete</p>
+              <h2 id="results-heading" tabindex="-1">A little progress, measured.</h2>
+            </div>
+            <a class="text-link" href="analytics.html" target="_self">View analytics <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl class="result-stats">
+            <div><dt>Words per minute</dt><dd id="result-wpm"></dd></div>
+            <div><dt>Accuracy</dt><dd id="result-accuracy"></dd></div>
+            <div><dt>Longest streak</dt><dd id="result-streak"></dd></div>
+          </dl>
+          <div class="result-grid">
+            <div class="result-card">
+              <h3>Session details</h3>
+              <dl class="result-meta">
+                <div><dt>Mode</dt><dd id="result-mode"></dd></div>
+                <div><dt>Difficulty</dt><dd id="result-difficulty"></dd></div>
+                <div><dt>Time limit</dt><dd id="result-time-limit"></dd></div>
+                <div><dt>Elapsed</dt><dd id="result-elapsed"></dd></div>
+                <div><dt>Completion</dt><dd id="result-completion"></dd></div>
+              </dl>
+              <div class="accuracy-meter" aria-label="Accuracy progress">
+                <div class="meter-label"><span>Accuracy</span><strong id="accuracy-meter-text"></strong></div>
+                <div class="meter-track"><div id="accuracy-meter-fill" class="meter-fill"></div></div>
+              </div>
+              <p id="result-error-summary" class="error-summary" role="status"></p>
+            </div>
+            <div class="result-card">
+              <h3>Your recent pace</h3>
+              <p class="help">Up to five attempts at the same difficulty and mode.</p>
+              <div id="wpm-chart" class="wpm-chart" aria-label="Recent WPM chart"></div>
+            </div>
+          </div>
+          <details class="score-explanation">
+            <summary>How is my score calculated?</summary>
+            <p class="help">WPM uses correct characters in your final text, divided by five and then by elapsed minutes. Accuracy includes every character entry, even corrected mistakes. Backspace is not an entry and does not change a streak.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>FAST Coach</span>
+      <span>A little better, every day.</span>
+    </footer>
+  </div>
+</body>
+</html>

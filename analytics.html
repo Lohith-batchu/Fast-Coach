@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics · FAST Coach</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23a6e3bc'/%3E%3Cpath d='M13 29V11h16v4H18v4h9v4h-9v6z' fill='%230e151e'/%3E%3C/svg%3E">
+  <!-- Shared storage helpers load before the script for this page. -->
+  <script src="shared.js" defer></script>
+  <script src="progress.js" defer></script>
+</head>
+<body>
+  <div class="coach">
+    <!-- Navigation: these are normal links, so every page works without a router. -->
+    <header class="topbar">
+      <a class="brand" href="index.html" target="_self" aria-label="FAST Coach home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">FAST<span>Coach</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="index.html" target="_self" aria-label="Typing dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9h.01M12 9h.01M17 9h.01M7 12h.01M12 12h.01M17 12h.01M8 15h8"/></svg>
+          <span>Practice</span>
+        </a>
+        <a class="nav-link active" aria-current="page" href="analytics.html" target="_self" aria-label="Analytics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15v-4M13 15V7M18 15v-7"/></svg>
+          <span>Analytics</span>
+        </a>
+        <a class="nav-link" href="history.html" target="_self" aria-label="Attempt history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>
+          <span>History</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Graphs are built from saved attempts. Empty history never shows sample data. -->
+      <section class="progress-page" aria-labelledby="analytics-heading">
+        <div class="page-heading">
+          <div>
+            <p class="section-kicker">The bigger picture</p>
+            <h1 id="analytics-heading">See your <span>progress.</span></h1>
+          </div>
+          <p class="page-description">Understand your pace. Find your patterns.<br> All modes and difficulties, together.</p>
+        </div>
+        <p id="analytics-message" class="empty-state" role="status"></p>
+        <div id="analytics-content" hidden>
+          <div class="analytics-caption">
+            <p id="analytics-summary" class="help"></p>
+            <p id="trend-note" class="help"></p>
+          </div>
+          <div class="analytics-grid">
+            <section class="analytics-card" aria-labelledby="wpm-trend-heading">
+              <p class="chart-kicker">01 / Speed</p>
+              <h2 id="wpm-trend-heading">WPM trend</h2>
+              <p class="help">Correct characters per minute, divided by five.</p>
+              <div id="wpm-trend" class="trend-chart" role="img" tabindex="0"></div>
+            </section>
+            <section class="analytics-card" aria-labelledby="accuracy-trend-heading">
+              <p class="chart-kicker">02 / Precision</p>
+              <h2 id="accuracy-trend-heading">Accuracy trend</h2>
+              <p class="help">Correct entries as a percentage of all entries.</p>
+              <div id="accuracy-trend" class="trend-chart" role="img" tabindex="0"></div>
+            </section>
+            <section class="analytics-card" aria-labelledby="streak-trend-heading">
+              <p class="chart-kicker">03 / Consistency</p>
+              <h2 id="streak-trend-heading">Longest streak progression</h2>
+              <p class="help">The longest run of correct entries in each attempt.</p>
+              <div id="streak-trend" class="trend-chart" role="img" tabindex="0"></div>
+            </section>
+            <section class="analytics-card" aria-labelledby="errors-heading">
+              <p class="chart-kicker">04 / Areas to practice</p>
+              <h2 id="errors-heading">Frequently mistyped characters</h2>
+              <p class="help">Up to 10 expected characters, ranked by total recorded misses. Letter case is combined.</p>
+              <div id="character-chart" class="character-chart"></div>
+              <p id="legacy-errors-note" class="help" hidden>Older attempts may only contain their top three letter errors.</p>
+            </section>
+          </div>
+          <!-- The table is an accessible alternative to reading the charts. -->
+          <details class="chart-data">
+            <summary>View all attempt values</summary>
+            <div class="table-scroll" tabindex="0">
+              <table>
+                <caption>Chronological values used by the three progress charts</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Attempt</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Mode</th>
+                    <th scope="col">Difficulty</th>
+                    <th scope="col">WPM</th>
+                    <th scope="col">Accuracy</th>
+                    <th scope="col">Longest streak</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-table-body"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <a class="text-link" href="index.html" target="_self">Back to practice <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>FAST Coach</span>
+      <span>A little better, every day.</span>
+    </footer>
+  </div>
+</body>
+</html>
