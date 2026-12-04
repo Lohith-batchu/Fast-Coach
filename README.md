@@ -268,28 +268,6 @@ Existing platforms such as Monkeytype, Typing.com and Keybr already offer sophis
 - Browser storage can be cleared or unavailable.
 - The latest UI and analytics changes require a fresh end-to-end verification.
 
-## Future Enhancements
-
-- Expected-versus-entered character confusion matrix.
-- Personalized corrective exercises based on recurring mistakes.
-- Adaptive difficulty and personalized timing recommendations.
-- Keyboard error heatmaps and keystroke timing analysis.
-- Before-and-after assessments for targeted training.
-- Optional export of attempt data and cross-device synchronization.
-
-These are roadmap ideas, not claims of completed functionality.
-
-## Hackathon Context
-
-- **Event:** FAST Batch Hackathon — Software Edition
-- **Problem Statement:** 5 — Typing Coach with Error Analytics
-- **Project Category:** Web application / educational productivity tool
-- **Core Objective:** Provide actionable typing performance feedback and persistent progress tracking.
-
-## Acknowledgements
-
-Inspired by the usability of existing typing platforms, including Monkeytype and MK_TypeSprint. The goal is an independent implementation, not a reproduction of their source code or branding. Third-party vocabulary or passage datasets, if included, should be credited according to their respective licenses.
-
 ---
 
 **Typing Coach with Error Analytics — Measure. Analyze. Improve.**
